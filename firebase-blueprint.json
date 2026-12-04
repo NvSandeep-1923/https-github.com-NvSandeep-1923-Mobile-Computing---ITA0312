@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and account metadata isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["car", "motorcycle", "ev", "transit", "fleet"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "email", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Per-user notification, map, location, and theme preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "notificationSettings": {
+          "type": "object",
+          "description": "Alert category and push toggles."
+        },
+        "mapSettings": {
+          "type": "object",
+          "description": "Default map view and routing modifiers."
+        },
+        "locationSettings": {
+          "type": "object",
+          "description": "Browser GPS tracking preferences."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "theme", "notificationSettings", "mapSettings", "locationSettings", "updatedAt"]
+    },
+    "Journey": {
+      "title": "Journey",
+      "description": "Recorded user trip and active navigation session.",
+      "type": "object",
+      "properties": {
+        "journeyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "startLocation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "durationMin": {
+          "type": "number"
+        },
+        "selectedRoute": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "travelMode": {
+          "type": "string",
+          "enum": ["DRIVING", "TWO_WHEELER", "TRANSIT", "WALKING", "BICYCLING"]
+        },
+        "trafficCondition": {
+          "type": "string",
+          "enum": ["smooth", "moderate", "heavy"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "cancelled"]
+        },
+        "startLat": {
+          "type": "number"
+        },
+        "startLng": {
+          "type": "number"
+        },
+        "destLat": {
+          "type": "number"
+        },
+        "destLng": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "journeyId",
+        "userId",
+        "startLocation",
+        "destination",
+        "distanceKm",
+        "durationMin",
+        "selectedRoute",
+        "travelMode",
+        "trafficCondition",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserAlertState": {
+      "title": "UserAlertState",
+      "description": "Per-user read or dismissed state for traffic alerts.",
+      "type": "object",
+      "properties": {
+        "alertId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "dismissed": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["alertId", "userId", "read", "dismissed", "updatedAt"]
+    },
+    "TrafficAlert": {
+      "title": "TrafficAlert",
+      "description": "System traffic alert record with source transparency.",
+      "type": "object",
+      "properties": {
+        "alertId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Accident", "Heavy Traffic", "Road Construction", "Road Closure", "Route Change", "Congestion Warning"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isDemo": {
+          "type": "boolean"
+        }
+      },
+      "required": ["alertId", "title", "category", "description", "location", "severity", "timestamp", "source", "isDemo"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents owned strictly by userId."
+    },
+    "/userPreferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Private user preferences owned strictly by userId."
+    },
+    "/journeys/{journeyId}": {
+      "schema": { "$ref": "#/entities/Journey" },
+      "description": "User journey records scoped by resource.data.userId == request.auth.uid."
+    },
+    "/users/{userId}/alertStates/{alertId}": {
+      "schema": { "$ref": "#/entities/UserAlertState" },
+      "description": "Per-user read/dismiss state for traffic alerts."
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/TrafficAlert" },
+      "description": "Shared traffic alerts catalog readable by signed-in users."
+    }
+  }
+}

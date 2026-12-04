@@ -1,0 +1,6 @@
+{
+  "name": "TrafficConnect",
+  "description": "Real-Time Mobile Traffic Monitoring & Route Assistance App with live mapping, browser GPS tracking, alternative route comparison, and traffic alerts.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
